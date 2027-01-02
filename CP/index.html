@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en" dir="ltr" data-force-lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://www.gstatic.com https://apis.google.com; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com data:; img-src 'self' data: blob: https:; media-src 'self' blob: https:; connect-src 'self' https://*.googleapis.com https://www.gstatic.com https://*.firebaseio.com wss://*.firebaseio.com https://*.cloudfunctions.net; frame-src https://*.firebaseapp.com https://accounts.google.com; object-src 'none'; base-uri 'self'; form-action 'self'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="robots" content="noindex,nofollow">
+<title>Rihla Post Control Panel</title>
+<meta name="theme-color" content="#060f3a">
+<link rel="icon" href="../assets/logo.svg">
+<link rel="apple-touch-icon" href="../assets/logo.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/theme.css?v=20270101-8">
+<script src="../assets/theme.js?v=20270101-6"></script>
+</head>
+<body>
+<div id="boot" class="authwrap"><div class="authcard" style="text-align:center"><img class="logo" src="../assets/logo.svg" alt="Rihla Post"><h2>Rihla Post Control Panel</h2><p class="muted">Loading…</p></div></div>
+<div id="authScreen" class="authwrap hidden"><div class="authcard">
+<img class="logo" src="../assets/logo.svg" alt="Rihla Post">
+<h2 style="text-align:center">Rihla Post Control Panel</h2>
+<p class="muted small" style="text-align:center">Authorized admins only. Every action is written to the audit log.</p>
+<label><span>Email</span><input id="cpEmail" type="email" dir="ltr" autocomplete="email"></label>
+<label><span>Password</span><input id="cpPw" type="password" dir="ltr" autocomplete="current-password"></label>
+<div class="actions"><button type="button" class="btn dark" id="cpSignIn">Sign in</button>
+<button type="button" class="btn" id="cpGoogle">Sign in with Google</button>
+<button type="button" data-theme-toggle class="btn ghost" aria-label="Toggle theme">☾</button></div>
+<p class="msg" id="cpMsg" role="status"></p>
+</div></div>
+<div id="shell" class="layout hidden">
+<aside class="sidebar" id="sidebar">
+<div class="sidebrand"><img src="../assets/logo.svg" alt="Rihla Post"><span>Rihla Post CP</span></div>
+<nav class="sidenav" id="sideNav" aria-label="CP"></nav>
+<div class="sidefoot" id="sideFoot"></div>
+</aside>
+<div class="maincol">
+<div class="topbar">
+<button type="button" class="btn sm hamb" id="hamb" aria-label="Menu">☰</button>
+<h1 id="pageTitle"></h1>
+<span class="muted small" id="who"></span>
+<button type="button" data-theme-toggle class="btn sm ghost" aria-label="Toggle theme">☾</button>
+<button type="button" class="btn sm" id="cpOut">Log out</button>
+</div>
+<main class="content" id="content"></main>
+</div>
+</div>
+<script type="module" src="../assets/cp.js?v=20270101-9"></script>
+</body>
+</html>

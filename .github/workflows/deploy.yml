@@ -1,0 +1,21 @@
+name: Deploy
+on:
+  push: {branches: [main]}
+  workflow_dispatch:
+permissions: {contents: read, pages: write, id-token: write}
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment: {name: github-pages, url: "${{ steps.d.outputs.page_url }}"}
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build
+        env: {FIREBASE_CONFIG: "${{ secrets.FIREBASE_CONFIG }}"}
+        run: |
+          mkdir site
+          cp -r index.html go.html privacy.html review.html LICENSE 404.html robots.txt sitemap.xml .nojekyll common.js CP assets site/
+          node -e 'const s=process.env.FIREBASE_CONFIG||"",a=s.indexOf("{"),b=s.lastIndexOf("}");if(a<0)throw Error("FIREBASE_CONFIG secret is missing");require("fs").writeFileSync("site/config.js","export default "+s.slice(a,b+1))'
+      - uses: actions/upload-pages-artifact@v3
+        with: {path: site}
+      - id: d
+        uses: actions/deploy-pages@v4

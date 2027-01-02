@@ -1,0 +1,6 @@
+User-agent: *
+Allow: /
+Disallow: /CP/
+Disallow: /go.html
+
+Sitemap: https://3ardi.github.io/sitemap.xml
